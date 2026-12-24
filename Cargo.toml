@@ -1,0 +1,15 @@
+[package]
+name = "javaw-rs"
+version = "0.1.0"
+edition = "2021"
+description = "A javaw.exe that asks for the dedicated GPU and starts Java from any folder"
+license = "MIT"
+repository = "https://github.com/skmedix/javaw-rs"
+publish = false
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: cargo fmt --check
+      - run: cargo clippy --release --locked -- -D warnings
+      - run: scripts/package.sh
+      - name: Smoke test
+        run: JAVA8="$JAVA_HOME_8_X64/jre" JAVA17="$JAVA_HOME_17_X64" JAVA21="$JAVA_HOME_21_X64" tests/smoke.sh
