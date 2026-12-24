@@ -1,6 +1,6 @@
 [package]
 name = "javaw-rs"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "A javaw.exe that asks for the dedicated GPU and starts Java from any folder"
 license = "MIT"

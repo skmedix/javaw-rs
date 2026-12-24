@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 cargo build --release --locked
 rm -rf dist
 mkdir dist
-for variant in utf8 ansi java8; do
+for variant in utf8 legacy; do
   cp "target/x86_64-pc-windows-msvc/release/$variant.exe" "dist/javaw-$variant.exe"
 done
 

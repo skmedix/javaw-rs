@@ -1,4 +1,4 @@
-const VARIANTS: [&str; 3] = ["utf8", "ansi", "java8"];
+const VARIANTS: [&str; 2] = ["utf8", "legacy"];
 
 fn main() {
     println!("cargo:rerun-if-changed=manifests");

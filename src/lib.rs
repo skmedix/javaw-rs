@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::ptr::{null, null_mut};
 use std::sync::OnceLock;
 
+mod dpi;
 mod iat;
 
 type Module = *mut c_void;
@@ -107,6 +108,7 @@ fn launch() -> Result<c_int, String> {
         .map(PathBuf::from)
         .ok_or("MINECRAFT_JRE_LOCATION is not set")?;
     let bin = jre.join("bin");
+    dpi::match_javaw(&jre);
 
     // Java's DLLs find each other in the exe's folder, which this exe does not share.
     if unsafe { SetDllDirectoryW(wide(bin.as_os_str()).as_ptr()) } == 0 {

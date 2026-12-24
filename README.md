@@ -22,11 +22,10 @@ If Java could not be started at all, the exit code is 86.
 
 Pick the exe for the Java version. They differ only in the embedded manifest:
 
-| File              | Java          | Paths            |
-| ----------------- | ------------- | ---------------- |
-| `javaw-utf8.exe`  | 18 and newer  | Any              |
-| `javaw-ansi.exe`  | 9 to 17       | System code page |
-| `javaw-java8.exe` | 8             | System code page |
+| File               | Java         | Paths            |
+| ------------------ | ------------ | ---------------- |
+| `javaw-utf8.exe`   | 18 and newer | Any              |
+| `javaw-legacy.exe` | 8 to 17      | System code page |
 
 Rename it to `javaw.exe` if other programs look for that name.
 

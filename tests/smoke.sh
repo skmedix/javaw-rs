@@ -19,14 +19,14 @@ starts() { # <variant> <Java folder> <version prefix>
   echo "ok   $1: $(head -n1 <<<"$output")"
 }
 
-starts java8 "$JAVA8" 1.8
-starts ansi "$JAVA17" 17
+starts legacy "$JAVA8" 1.8
+starts legacy "$JAVA17" 17
 starts utf8 "$JAVA21" 21
 
 cp -r "$JAVA21" "$temp/Danilović Иван"
 starts utf8 "$temp/Danilović Иван" 21
 
-for variant in utf8 ansi java8; do
+for variant in utf8 legacy; do
   code=0
   MINECRAFT_JRE_LOCATION='C:\missing' "dist/javaw-$variant.exe" -version 2>/dev/null || code=$?
   [ "$code" = 86 ] || { echo "FAIL $variant exited with $code without Java"; exit 1; }
